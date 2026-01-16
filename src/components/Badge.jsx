@@ -1,32 +1,65 @@
-const Badge = ({
-  children,
-  variant = "default",
-  size = "md",
-  className = "",
-  ...props
-}) => {
-  const variants = {
-    default: "bg-gray-100 text-gray-800",
-    primary: "bg-primary-100 text-primary-800",
-    success: "bg-green-100 text-green-800",
-    warning: "bg-yellow-100 text-yellow-800",
-    danger: "bg-red-100 text-red-800",
-    info: "bg-blue-100 text-blue-800",
-  };
+import styled from "@emotion/styled";
 
-  const sizes = {
-    sm: "px-2 py-0.5 text-xs",
-    md: "px-2.5 py-1 text-sm",
-    lg: "px-3 py-1.5 text-base",
-  };
+const StyledBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  border-radius: 9999px;
 
+  ${(props) => {
+    const sizes = {
+      sm: `
+        padding: 2px 8px;
+        font-size: 12px;
+      `,
+      md: `
+        padding: 4px 10px;
+        font-size: 14px;
+      `,
+      lg: `
+        padding: 6px 12px;
+        font-size: 16px;
+      `,
+    };
+    return sizes[props.size || "md"];
+  }}
+
+  ${(props) => {
+    const variants = {
+      default: `
+        background-color: #f3f4f6;
+        color: #1f2937;
+      `,
+      primary: `
+        background-color: #dbeafe;
+        color: #1e40af;
+      `,
+      success: `
+        background-color: #d1fae5;
+        color: #065f46;
+      `,
+      warning: `
+        background-color: #fef3c7;
+        color: #92400e;
+      `,
+      danger: `
+        background-color: #fee2e2;
+        color: #991b1b;
+      `,
+      info: `
+        background-color: #dbeafe;
+        color: #1e40af;
+      `,
+    };
+    return variants[props.variant || "default"];
+  }}
+`;
+
+const Badge = ({ children, variant = "default", size = "md", ...props }) => {
   return (
-    <span
-      className={`inline-flex items-center font-medium rounded-full ${variants[variant]} ${sizes[size]} ${className}`}
-      {...props}
-    >
+    <StyledBadge variant={variant} size={size} {...props}>
       {children}
-    </span>
+    </StyledBadge>
   );
 };
 

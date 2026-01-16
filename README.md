@@ -1,12 +1,12 @@
 # React JSX Application
 
-A modern React application scaffolding with emphasis on reusable components, built with Vite, TailwindCSS, and managed with Yarn.
+A modern React application scaffolding with emphasis on reusable components, built with Vite, Emotion CSS, and managed with Yarn.
 
 ## 🚀 Features
 
 - **React 18** - Latest React with modern features
 - **Vite** - Lightning-fast build tool and dev server
-- **TailwindCSS** - Utility-first CSS framework
+- **Emotion CSS** - Powerful CSS-in-JS library with styled components
 - **Lucide React** - Beautiful, consistent icons
 - **Yarn** - Fast, reliable package manager
 - **ESLint** - Code quality and consistency
@@ -36,7 +36,6 @@ tac/
 ├── index.html
 ├── package.json
 ├── vite.config.js
-├── tailwind.config.js
 └── README.md
 ```
 
@@ -183,21 +182,30 @@ const [name, setName] = useLocalStorage("name", "Guest");
 
 ## 🎨 Styling
 
-This project uses TailwindCSS for styling. The theme can be customized in `tailwind.config.js`.
+This project uses **Emotion CSS** for styling with styled components. All components use CSS-in-JS for maximum flexibility and component encapsulation.
 
-### Custom Colors
+### Using Styled Components
 
-Primary color palette is defined with shades from 50-900. Modify in `tailwind.config.js`:
+Components are styled using Emotion's `styled` API:
 
-```js
-colors: {
-  primary: {
-    500: '#0ea5e9',
-    600: '#0284c7',
-    // ...
+```jsx
+import styled from "@emotion/styled";
+
+const StyledButton = styled.button`
+  background-color: #0284c7;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: #0369a1;
   }
-}
+`;
 ```
+
+### Theme Customization
+
+You can create a theme provider for consistent colors and spacing across your app. All color values are currently defined in component files and can be extracted to a theme object.
 
 ## 📝 Path Aliases
 

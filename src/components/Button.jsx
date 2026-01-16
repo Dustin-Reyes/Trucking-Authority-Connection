@@ -1,40 +1,100 @@
+import styled from "@emotion/styled";
+
+const StyledButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  ${(props) => {
+    const sizes = {
+      sm: `
+        padding: 6px 12px;
+        font-size: 14px;
+      `,
+      md: `
+        padding: 8px 16px;
+        font-size: 16px;
+      `,
+      lg: `
+        padding: 12px 24px;
+        font-size: 18px;
+      `,
+    };
+    return sizes[props.size || "md"];
+  }}
+
+  ${(props) => {
+    const variants = {
+      primary: `
+        background-color: #0284c7;
+        color: white;
+        &:hover:not(:disabled) {
+          background-color: #0369a1;
+        }
+      `,
+      secondary: `
+        background-color: #e5e7eb;
+        color: #111827;
+        &:hover:not(:disabled) {
+          background-color: #d1d5db;
+        }
+      `,
+      outline: `
+        background-color: transparent;
+        border: 2px solid #0284c7;
+        color: #0284c7;
+        &:hover:not(:disabled) {
+          background-color: #f0f9ff;
+        }
+      `,
+      ghost: `
+        background-color: transparent;
+        color: #0284c7;
+        &:hover:not(:disabled) {
+          background-color: #f0f9ff;
+        }
+      `,
+    };
+    return variants[props.variant || "primary"];
+  }}
+`;
+
 const Button = ({
   children,
   variant = "primary",
   size = "md",
   onClick,
   disabled = false,
-  className = "",
+  className,
   ...props
 }) => {
-  const baseStyles =
-    "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
-
-  const variants = {
-    primary:
-      "bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500",
-    secondary:
-      "bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500",
-    outline:
-      "border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500",
-    ghost: "text-primary-600 hover:bg-primary-50 focus:ring-primary-500",
-  };
-
-  const sizes = {
-    sm: "px-3 py-1.5 text-sm",
-    md: "px-4 py-2 text-base",
-    lg: "px-6 py-3 text-lg",
-  };
-
   return (
-    <button
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+    <StyledButton
+      variant={variant}
+      size={size}
       onClick={onClick}
       disabled={disabled}
+      className={className}
       {...props}
     >
       {children}
-    </button>
+    </StyledButton>
   );
 };
 
